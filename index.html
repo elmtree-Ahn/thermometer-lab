@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>온도와 온도계 | 어게인 실험과학 수학학원</title>
+<meta name="description" content="터치로 알아보는 온도 · 부피 · 온도계 · 적외선">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6fbff; --ice:#e3f3fd; --ice2:#bfe4fb; --blue:#3a9ae0; --blue-d:#2476b8; --cloud:#ffffff;
+  --org:#ffc933; --org-d:#8a6400; --org-s:#fff7d9;
+  --mint:#dff4fd; --mint2:#86cdf2; --mint-d:#2476b8;
+  --red:#d9363e; --red-d:#c25400; --red-s:#fff0c2;
+  --pur:#1f78bd; --pur-s:#f1ecfa;
+  --ink:#33414f; --sub:#6c7a8a; --line:#d3e7f5;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;font-weight:500}
+body{min-height:100vh;display:flex;flex-direction:column;-webkit-user-select:none;user-select:none;overflow-x:hidden;
+  background:linear-gradient(90deg,rgba(58,154,224,.06) 1px,transparent 1px) 0 0/34px 34px,linear-gradient(rgba(58,154,224,.06) 1px,transparent 1px) 0 0/34px 34px,
+  radial-gradient(circle at 0% 0%,#fff3c4 0 240px,transparent 420px),radial-gradient(circle at 100% 30%,#dff1fd 0 220px,transparent 420px),var(--bg)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+
+.bbtn{font-family:"Jua",sans-serif;font-size:22px;min-height:62px;min-width:150px;padding:10px 28px;color:#fff;background:#2c86c9;border-radius:999px;
+  box-shadow:inset 0 -6px 0 rgba(0,0,0,.12),0 5px 0 var(--blue-d);word-break:keep-all}
+.bbtn:active{transform:translateY(3px)}
+.bbtn:disabled{opacity:.35;cursor:default}
+.bbtn.org{color:#4d3800;background:var(--org);box-shadow:inset 0 -6px 0 rgba(0,0,0,.1),0 5px 0 var(--org-d)}
+.bbtn.white{background:#fff;color:var(--blue-d);box-shadow:inset 0 -6px 0 rgba(0,0,0,.05),0 5px 0 var(--line)}
+.bbtn.pulse{animation:pulse 1.2s infinite}
+.bbtn[hidden]{display:none}
+
+header{position:sticky;top:0;z-index:30;background:var(--cloud);box-shadow:0 3px 0 var(--line);padding:10px 16px}
+.head-in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.logo{width:52px;height:52px;flex:none}
+.titles{flex:1;min-width:0}
+.titles .brand{font-family:"Jua",sans-serif;font-size:16px;color:var(--sub)}
+.titles h1{margin:0;font-family:"Jua",sans-serif;font-weight:400;font-size:clamp(22px,4vw,34px);color:var(--pur);line-height:1.15;word-break:keep-all}
+.share{min-width:0;font-size:18px;min-height:54px;padding:8px 22px;display:flex;align-items:center;gap:6px;flex:none}
+
+nav{max-width:1100px;width:100%;margin:14px auto 0;padding:0 16px;display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.tab{position:relative;min-height:64px;border-radius:20px;background:#fff;font-family:"Jua",sans-serif;font-size:clamp(15px,1.9vw,19px);line-height:1.2;padding:6px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:3px solid transparent;box-shadow:0 3px 0 var(--line);word-break:keep-all;text-align:center}
+.tab .n{width:24px;height:24px;border-radius:50%;background:var(--ice2);color:var(--blue-d);font-size:14px;display:grid;place-items:center}
+.tab.on{background:var(--org-s);border-color:var(--org)}
+.tab.on .n{background:var(--org);color:#4d3800}
+.tab .star{position:absolute;top:-10px;right:-4px;font-size:22px;display:none}
+.tab.done .star{display:block;animation:pop .5s}
+
+main{flex:1;max-width:1100px;width:100%;margin:0 auto;padding:16px}
+.panel{display:none;animation:fadein .3s}
+.panel.on{display:block}
+.coach{display:flex;align-items:flex-end;gap:10px;margin:4px 0 12px}
+.coach svg{width:64px;height:64px;flex:none;animation:float 2.4s ease-in-out infinite}
+.bubble{position:relative;flex:1;min-width:0;background:#fff;border:3px solid var(--ice2);border-radius:22px;padding:12px 18px;font-family:"Jua",sans-serif;
+  font-size:clamp(18px,2.4vw,24px);line-height:1.45;word-break:keep-all;min-height:58px}
+.bubble::before{content:"";position:absolute;left:-14px;bottom:16px;border:10px solid transparent;border-right:14px solid var(--ice2);border-left:0}
+.bubble b{font-weight:400;color:var(--red-d)}
+.bubble b.c{color:var(--blue-d)}
+.bubble.new{animation:pop .4s}
+.card{display:none;margin:16px auto 0;max-width:880px;border-radius:24px;background:var(--mint);border:4px solid var(--mint2);padding:16px 20px;
+  font-family:"Jua",sans-serif;font-size:clamp(19px,2.5vw,24px);text-align:center;line-height:1.5;color:#17598c;word-break:keep-all}
+.card.on{display:block;animation:pop .5s}
+.card .big{display:block;font-size:1.3em;color:#0f4a78}
+.stage{position:relative;width:100%;margin:0 auto;border-radius:28px;overflow:hidden;touch-action:none;box-shadow:0 6px 0 var(--line);background:#f4fbff}
+.stage>svg{display:block;width:100%;height:auto;touch-action:none}
+.row{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.cap{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);background:#fff3c4;border:3px solid #ffd666;border-radius:999px;padding:5px 16px;font-family:"Jua",sans-serif;
+  font-size:clamp(13px,2vw,21px);white-space:nowrap;z-index:5;max-width:96%;pointer-events:none}
+.cap.hot{background:var(--red-s);border-color:var(--red);color:var(--red-d)}
+.cap.cold{background:var(--ice);border-color:var(--blue);color:var(--blue-d)}
+.cap[hidden]{display:none}
+.pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.pills span{font-family:"Jua",sans-serif;font-size:clamp(15px,2vw,20px);background:#fff;border:3px solid var(--ice2);border-radius:999px;padding:4px 14px;color:var(--sub)}
+.pills span.ok{background:var(--mint);border-color:var(--mint2);color:#17598c}
+.pills span.now{background:var(--org-s);border-color:var(--org);color:var(--org-d)}
+.ring{fill:none;stroke:var(--org);stroke-width:8;stroke-dasharray:22 16}
+.tapme{cursor:pointer}
+.cmp{display:none;max-width:880px;margin:16px auto 0;background:#fff;border-radius:24px;box-shadow:0 4px 0 var(--line);padding:10px}
+.cmp.on{display:block;animation:pop .5s}
+.cmp svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+.cmp .t{font-family:"Jua",sans-serif;font-size:clamp(18px,2.4vw,23px);text-align:center;color:var(--ink);word-break:keep-all;padding:4px 10px 8px}
+.words{max-width:880px;margin:16px auto 0;display:none;gap:10px}
+.words.on{display:grid;animation:fadein .4s}
+.words div{display:flex;align-items:center;gap:14px;background:#fff;border-radius:20px;padding:10px 18px;box-shadow:0 3px 0 var(--line);font-size:clamp(16px,2.2vw,21px);word-break:keep-all;line-height:1.4}
+.words b{font-family:"Jua",sans-serif;font-weight:400;font-size:1.2em;min-width:4.6em;text-align:center;border-radius:999px;padding:4px 12px;flex:none;background:var(--red-s);color:var(--red-d)}
+.words .d b{background:var(--ice);color:var(--blue-d)}
+.words .m b{background:var(--mint);color:#17598c}
+.card,.words,.cmp{scroll-margin-top:90px}
+/* O/X 퀴즈 */
+.dots{display:flex;gap:10px;justify-content:center;margin:6px 0 12px}
+.dots i{width:34px;height:34px;border-radius:50%;background:#fff;border:3px solid var(--ice2);font-style:normal;font-family:"Jua",sans-serif;font-size:17px;color:var(--blue-d);display:grid;place-items:center}
+.dots i.now{border-color:var(--org);background:var(--org-s);color:var(--org-d)}
+.dots i.ok{background:var(--mint2);border-color:var(--mint-d);color:#fff}
+.qbox{max-width:880px;margin:0 auto;background:#fff;border:4px solid var(--ice2);border-radius:26px;padding:20px;text-align:center;font-family:"Jua",sans-serif;
+  font-size:clamp(22px,3.4vw,34px);line-height:1.4;word-break:keep-all;min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.qbox small{font-size:.55em;color:var(--sub)}
+.ox{display:flex;gap:24px;justify-content:center;margin-top:18px}
+.oxb{width:clamp(120px,24vw,180px);height:clamp(120px,24vw,180px);border-radius:32px;background:#fff;font-family:"Jua",sans-serif;font-size:clamp(70px,14vw,110px);line-height:1;
+  display:grid;place-items:center;box-shadow:inset 0 -8px 0 rgba(0,0,0,.06),0 6px 0 var(--line)}
+.oxb.o{color:var(--blue);border:5px solid var(--blue)}
+.oxb.x{color:#f08a00;border:5px solid var(--org)}
+.oxb:active{transform:translateY(4px)}
+.oxb:disabled{opacity:.4}
+.oxb.pick{background:var(--mint)}
+.qfb{min-height:64px;margin:16px auto 0;max-width:880px;border-radius:20px;padding:10px 16px;font-family:"Jua",sans-serif;font-size:clamp(18px,2.4vw,23px);
+  text-align:center;line-height:1.4;word-break:keep-all;display:flex;align-items:center;justify-content:center;background:#fff;color:var(--sub)}
+.qfb.good{background:var(--mint);color:#17598c;animation:pop .4s}
+.qfb.bad{background:#fff3c4;color:#8a6400;animation:shake .4s}
+
+footer{margin-top:28px;background:var(--blue-d);color:#fff;text-align:center;padding:20px 16px 26px}
+footer .brand{font-family:"Jua",sans-serif;font-size:22px}
+footer .tel{margin-top:4px;font-size:18px}
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,40px);opacity:0;background:var(--ink);color:#fff;font-family:"Jua",sans-serif;font-size:20px;padding:14px 26px;border-radius:999px;z-index:70;transition:.25s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+.fly{position:fixed;bottom:-160px;width:70px;z-index:58;pointer-events:none;animation:upup linear forwards}
+.fly svg{display:block;width:100%;height:auto;animation:sway 1.1s ease-in-out infinite alternate}
+
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}}
+@keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.07)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{margin-left:0}25%{margin-left:-7px}75%{margin-left:7px}}
+@keyframes float{50%{transform:translateY(-6px) rotate(4deg)}}
+@keyframes pulse{50%{transform:scale(1.06)}}
+@keyframes upup{to{transform:translateY(calc(-100vh - 320px))}}
+@keyframes sway{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+@media (max-width:760px){
+  nav{grid-template-columns:repeat(3,1fr);gap:6px}
+  .tab{font-size:14px;min-height:58px;border-radius:14px}
+  .share{padding:8px 16px}
+  .titles .brand{font-size:13px}
+  .coach svg{width:50px;height:50px}
+  .bbtn{font-size:19px;padding:10px 20px}
+  .cap{position:static;transform:none;display:block;width:fit-content;margin:8px auto;white-space:normal;text-align:center;font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.play{display:grid;grid-template-columns:minmax(0,max(480px,calc((100vh - 348px)*1.6))) 200px;gap:16px;justify-content:center;align-items:center}
+.bubble{min-height:calc(2.9em + 30px);display:block;align-content:center}
+.titles h1 span{display:inline-block;white-space:nowrap}
+.side{display:flex;flex-direction:column;gap:16px}
+.side .bbtn{min-width:0;width:100%;padding:10px 8px;min-height:70px;line-height:1.2}
+.side .bbtn[aria-pressed=true]{background:#2c86c9;color:#fff;box-shadow:inset 0 -6px 0 rgba(0,0,0,.12),0 5px 0 var(--blue-d)}
+.picks{display:flex;flex-direction:column;gap:10px}
+.picks button{font-family:"Jua",sans-serif;font-size:21px;min-height:58px;border-radius:18px;background:#fff;border:4px solid var(--ice2);color:var(--sub);word-break:keep-all}
+.picks button.on{border-color:var(--org);background:var(--org-s);color:#6b4e00}
+.t{font-family:"Jua",sans-serif;font-size:44px}.t.s{font-size:38px}
+.stage text{pointer-events:none}
+.play+.cap{position:static;transform:none;display:block;width:fit-content;margin:10px auto 0;white-space:normal;text-align:center;word-break:keep-all}.play+.cap[hidden]{display:block;visibility:hidden}.play+.cap[hidden]::before{content:"."}
+.side .bbtn:disabled{opacity:.35}
+.t2{font-family:"Jua",sans-serif;font-size:clamp(18px,2.4vw,23px);text-align:center;word-break:keep-all;padding:4px 10px 8px;line-height:1.45}
+@media (max-width:760px){
+  main{padding:12px}
+  .bubble{min-height:calc(4.35em + 30px);padding:12px 14px}.bubble br{display:none}
+  .play{grid-template-columns:minmax(0,1fr);gap:10px}
+  .stage{border-radius:18px}
+  .side{flex-flow:row wrap;gap:10px;justify-content:center}
+  .side .bbtn{flex:1 1 30%;min-height:60px;font-size:18px}
+  .picks{flex-direction:row;flex:1 1 100%}.picks button{flex:1;font-size:18px;min-height:52px}
+  .play .cap{font-size:15px;margin:6px auto;padding:3px 12px;word-break:keep-all}
+  .cap[hidden]{display:block;visibility:hidden}.cap[hidden]::before{content:"."}
+  .words div{flex-direction:column;align-items:flex-start;gap:6px}
+}
+</style>
+<style>
+/* 이번 주 추가 : 질문 버튼 · 슬라이더 */
+.ask{display:none;max-width:880px;margin:16px auto 0;background:#fff;border:4px solid var(--org);border-radius:24px;padding:14px 16px;text-align:center}
+.ask.on{display:block;animation:pop .45s}
+.ask .q{font-family:"Jua",sans-serif;font-size:clamp(20px,2.8vw,27px);color:var(--ink);word-break:keep-all;margin-bottom:10px}
+.ask .bs{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.ask button{font-family:"Jua",sans-serif;font-size:clamp(19px,2.5vw,24px);min-height:62px;min-width:180px;padding:8px 22px;border-radius:18px;background:#fff;border:4px solid var(--ice2);color:var(--blue-d);word-break:keep-all}
+.ask button.ok{background:var(--mint);border-color:var(--mint2);color:#17598c}
+.ask button.no{background:#fff3c4;border-color:var(--org);animation:shake .4s}
+.ask,.qwords{scroll-margin-top:90px}
+.slide{background:#fff;border-radius:22px;box-shadow:0 4px 0 var(--line);margin-top:12px;padding:12px 22px 8px}
+.slide .lab{font-family:"Jua",sans-serif;font-size:clamp(18px,2.3vw,22px);color:var(--sub);text-align:center}
+.slide input{width:100%;height:44px;margin:4px 0;accent-color:#f08a00;cursor:pointer}
+.slide input::-webkit-slider-thumb{width:40px;height:40px}
+.slide .ticks{display:flex;justify-content:space-between;gap:6px}
+.slide .ticks button{font-family:"Jua",sans-serif;font-size:clamp(15px,2vw,20px);color:var(--sub);padding:4px 6px;border-radius:12px;word-break:keep-all}
+.slide .ticks button.on{color:#6b4e00;background:var(--org-s)}
+.qwords{display:none;flex-wrap:wrap;gap:10px;justify-content:center;max-width:880px;margin:18px auto 0}
+.qwords.on{display:flex}
+.qwords button{font-family:"Jua",sans-serif;font-size:clamp(20px,2.8vw,26px);min-height:66px;min-width:150px;padding:8px 20px;border-radius:20px;background:#fff;border:4px solid var(--ice2);color:var(--blue-d);
+  box-shadow:0 5px 0 var(--line)}
+.qwords button:active{transform:translateY(3px)}
+.qwords button.pick{background:var(--mint);border-color:var(--mint2)}
+.ox[hidden]{display:none}
+.play.p3{grid-template-columns:minmax(0,max(480px,calc((100vh - 470px)*1.6))) 200px}
+@media (max-width:760px){.play.p3{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="head-in">
+    <svg class="logo" viewBox="-60 -60 120 120" aria-hidden="true"><use href="#pIcon"/></svg>
+    <div class="titles">
+      <div class="brand">어게인 실험과학 수학학원</div>
+      <h1><span>따뜻할까? 차가울까?</span> <span>온도와 온도계</span></h1>
+    </div>
+    <button class="bbtn white share" id="share" aria-label="공유하기">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2476b8" stroke-width="2.6" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+      <span>공유하기</span>
+    </button>
+  </div>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="pIcon"><circle r="54" fill="#e3f3fd" stroke="#8ccdf2" stroke-width="5"/><rect x="-11" y="-40" width="22" height="60" rx="11" fill="#fff" stroke="#6c7a8a" stroke-width="4"/><circle cy="24" r="17" fill="#e8453c" stroke="#6c7a8a" stroke-width="4"/><path d="M0 24V-16" stroke="#e8453c" stroke-width="9" stroke-linecap="round"/><path d="M18 -26H28M18 -12H28M18 2H28" stroke="#6c7a8a" stroke-width="4" stroke-linecap="round"/></g>
+    <g id="planeIcon"><circle r="54" fill="#e3f3fd" stroke="#8ccdf2" stroke-width="5"/><circle r="27" fill="none" stroke="#e0603a" stroke-width="20"/><circle r="27" fill="none" stroke="#fff" stroke-width="20" stroke-dasharray="21.2 21.2"/></g>
+    <g id="popIcon"><circle r="54" fill="#e3f3fd" stroke="#8ccdf2" stroke-width="5"/><use href="#peng" transform="translate(0 38) scale(.72)"/></g>
+    <clipPath id="pc"><path d="M0 -104C-24 -104 -30 -86 -31 -72C-34 -62 -52 -40 -50 -30C-48 -24 -38 -30 -33 -36C-34 -22 -30 -10 -22 -6H22C30 -10 34 -22 33 -36C38 -30 48 -24 50 -30C52 -40 34 -62 31 -72C30 -86 24 -104 0 -104Z"/></clipPath>
+    <g id="peng"><g clip-path="url(#pc)"><rect x="-55" y="-104" width="110" height="18" fill="#e9443e"/><rect x="-55" y="-87" width="110" height="18" fill="#f58a3c"/><rect x="-55" y="-70" width="110" height="18" fill="#fbc63f"/><rect x="-55" y="-52" width="110" height="18" fill="#fff0a0"/><rect x="-55" y="-35" width="110" height="18" fill="#8fd0ee"/><rect x="-55" y="-18" width="110" height="18" fill="#3f9fd8"/></g><path d="M0 -104C-24 -104 -30 -86 -31 -72C-34 -62 -52 -40 -50 -30C-48 -24 -38 -30 -33 -36C-34 -22 -30 -10 -22 -6H22C30 -10 34 -22 33 -36C38 -30 48 -24 50 -30C52 -40 34 -62 31 -72C30 -86 24 -104 0 -104Z" fill="none" stroke="#54616b" stroke-width="2.6"/><ellipse cx="-14" cy="-3" rx="13" ry="5" fill="#f5a13c" stroke="#54616b" stroke-width="2"/><ellipse cx="14" cy="-3" rx="13" ry="5" fill="#f5a13c" stroke="#54616b" stroke-width="2"/><circle cx="-14" cy="-78" r="6" fill="#fff" stroke="#54616b" stroke-width="1.8"/><circle cx="14" cy="-78" r="6" fill="#fff" stroke="#54616b" stroke-width="1.8"/><circle cx="-13" cy="-77" r="2.8" fill="#222"/><circle cx="13" cy="-77" r="2.8" fill="#222"/></g>
+  </defs>
+</svg>
+
+<nav id="tabs">
+  <button class="tab on"><span class="n">1</span>두 손가락<span class="star">⭐</span></button>
+  <button class="tab"><span class="n">2</span>온도 읽기<span class="star">⭐</span></button>
+  <button class="tab"><span class="n">3</span>빵빵한 튜브<span class="star">⭐</span></button>
+  <button class="tab"><span class="n">4</span>펭귄 온도계<span class="star">⭐</span></button>
+  <button class="tab"><span class="n">5</span>네 온도계<span class="star">⭐</span></button>
+  <button class="tab"><span class="n">6</span>퀴즈<span class="star">⭐</span></button>
+</nav>
+
+<main>
+<section class="panel on" id="p1">
+  <div class="coach"><svg viewBox="-60 -60 120 120"><use href="#pIcon"/></svg><div class="bubble" id="b1"></div></div>
+  <div class="play">
+    <div class="stage"><svg id="s1" viewBox="0 0 1200 750" role="img" aria-label="찬물과 따뜻한 물에 담갔던 두 손가락을 미지근한 물에 넣는 그림"><rect width="1200" height="750" fill="#eaf5fc"/><rect y="640" width="1200" height="110" fill="#d6eaf7"/><g id="g1"></g></svg></div>
+    <div class="side"><button class="bbtn org" id="go1">30초 담그기</button><button class="bbtn" id="mid1">미지근한 물로</button><button class="bbtn white" id="re1">처음부터</button></div>
+  </div>
+  <div class="cap" id="cap1" hidden></div>
+  <div class="pills" id="cnt1"></div>
+  <div class="ask" id="ask1"><div class="q">미지근한 물의 온도를 숫자로 알려 준 것은?</div><div class="bs"><button data-k="0">손가락</button><button data-k="1">온도계</button></div></div>
+  <div class="card" id="c1"><span class="big">우리 몸은 온도를 숫자로 재지 않고, 방금 전과 비교해서 느껴요!</span>같은 물인데 두 손가락의 느낌이 달랐어요. 물의 온도는 25도 그대로였어요.</div>
+  <div class="words" id="w1"><div class=""><b>느낌</b>찬물에 있던 손가락은 따뜻하다고, 따뜻한 물에 있던 손가락은 차갑다고 느껴요.</div><div class="m"><b>어디에 쓰여요</b>목욕물을 받을 때 손 대신 온도계로 재면 알맞은 온도를 맞출 수 있어요.</div></div>
+</section>
+
+<section class="panel" id="p2">
+  <div class="coach"><svg viewBox="-60 -60 120 120"><use href="#pIcon"/></svg><div class="bubble" id="b2"></div></div>
+  <div class="play">
+    <div class="stage"><svg id="s2" viewBox="0 0 1200 750" role="img" aria-label="온도에 따라 빨간 줄이 오르내리는 온도계 그림"><rect width="1200" height="750" fill="#eaf5fc"/><rect y="640" width="1200" height="110" fill="#d6eaf7"/><g id="g2"></g></svg></div>
+    <div class="side"><div class="picks" id="pick2"><button data-k="0">얼음물</button><button data-k="1">우리 몸</button><button data-k="2">끓는 물</button></div><button class="bbtn white" id="re2">처음부터</button></div>
+  </div>
+  <div class="cap" id="cap2" hidden></div>
+  <div class="slide"><div class="lab">손잡이를 밀어 온도를 바꿔요</div><input type="range" id="r2" min="0" max="100" value="20" aria-label="온도"></div>
+  <div class="pills" id="cnt2"></div>
+  <div class="ask" id="ask2"><div class="q">따뜻하고 차가운 정도를 숫자로 나타낸 것은?</div><div class="bs"><button data-k="0">온도</button><button data-k="1">부피</button></div></div>
+  <div class="card" id="c2"><span class="big">따뜻하고 차가운 정도를 숫자로 나타낸 것을 온도라고 해요!</span>숫자 뒤에는 '도'를 붙여요. 기호로는 ℃라고 써요.</div>
+  <div class="words" id="w2"><div class=""><b>온도</b>따뜻하고 차가운 정도를 숫자로 나타낸 것</div><div class="d"><b>온도계</b>온도를 숫자로 재는 도구</div></div>
+</section>
+
+<section class="panel" id="p3">
+  <div class="coach"><svg viewBox="-60 -60 120 120"><use href="#pIcon"/></svg><div class="bubble" id="b3"></div></div>
+  <div class="play">
+    <div class="stage"><svg id="s3" viewBox="0 0 1200 750" role="img" aria-label="햇볕과 냉장고에서 튜브 속 공기의 부피가 달라지는 그림"><rect width="1200" height="750" fill="#eaf5fc"/><rect y="640" width="1200" height="110" fill="#d6eaf7"/><g id="g3"></g></svg></div>
+    <div class="side"><div class="picks" id="pick3"><button data-k="0">햇볕 아래</button><button data-k="1">냉장고 속</button></div><button class="bbtn white" id="re3">처음부터</button></div>
+  </div>
+  <div class="cap" id="cap3" hidden></div>
+  <div class="pills" id="cnt3"></div>
+  <div class="ask" id="ask3"><div class="q">튜브가 빵빵해진 까닭은?</div><div class="bs"><button data-k="0">공기가 더 들어와서</button><button data-k="1">공기의 부피가 늘어나서</button></div></div>
+  <div class="card" id="c3"><span class="big">물체가 차지하는 공간의 크기를 부피라고 해요!</span>공기는 따뜻해지면 부피가 늘어나고, 차가워지면 부피가 줄어들어요.</div>
+  <div class="words" id="w3"><div class=""><b>부피</b>물체가 차지하는 공간의 크기</div><div class="d"><b>오해하지 마요</b>튜브 속 공기 알갱이의 수는 그대로예요.</div></div>
+</section>
+
+<section class="panel" id="p4">
+  <div class="coach"><svg viewBox="-60 -60 120 120"><use href="#pIcon"/></svg><div class="bubble" id="b4"></div></div>
+  <div class="play">
+    <div class="stage"><svg id="s4" viewBox="0 0 1200 750" role="img" aria-label="펭귄 온도계를 따뜻한 물과 찬물에 담그는 그림"><rect width="1200" height="750" fill="#eaf5fc"/><rect y="640" width="1200" height="110" fill="#d6eaf7"/><g id="g4"></g></svg></div>
+    <div class="side"><div class="picks" id="pick4"><button data-k="0">따뜻한 물</button><button data-k="1">찬물</button></div><button class="bbtn white" id="re4">처음부터</button></div>
+  </div>
+  <div class="cap" id="cap4" hidden></div>
+  <div class="pills" id="cnt4"></div>
+  <div class="ask" id="ask4"><div class="q">빨대 속 물을 밀어 올린 것은?</div><div class="bs"><button data-k="0">컵 속 물</button><button data-k="1">병 속 공기</button></div></div>
+  <div class="card" id="c4"><span class="big">병 속 공기가 따뜻해지면 부피가 늘어나 빨대 속 물이 올라가요!</span>찬물에서는 공기의 부피가 줄어들어 빨대 속 물이 내려가요.</div>
+  <div class="words" id="w4"><div class=""><b>따뜻한 물</b>공기의 부피가 늘어나요 → 빨대 속 물이 올라가요.</div><div class="d"><b>찬물</b>공기의 부피가 줄어들어요 → 빨대 속 물이 내려가요.</div></div>
+</section>
+
+<section class="panel" id="p5">
+  <div class="coach"><svg viewBox="-60 -60 120 120"><use href="#pIcon"/></svg><div class="bubble" id="b5"></div></div>
+  <div class="play">
+    <div class="stage"><svg id="s5" viewBox="0 0 1200 750" role="img" aria-label="네 가지 온도계로 같은 물의 온도를 재는 그림"><rect width="1200" height="750" fill="#eaf5fc"/><rect y="640" width="1200" height="110" fill="#d6eaf7"/><g id="g5"></g></svg></div>
+    <div class="side"><div class="picks" id="pick5"><button data-k="0">막대</button><button data-k="1">디지털</button><button data-k="2">띠</button><button data-k="3">적외선</button></div><button class="bbtn white" id="re5">처음부터</button></div>
+  </div>
+  <div class="cap" id="cap5" hidden></div>
+  <div class="pills" id="cnt5"></div>
+  <div class="ask" id="ask5"><div class="q">막대와 적외선 가운데 숫자가 더 빨리 나온 온도계는?</div><div class="bs"><button data-k="0">막대 온도계</button><button data-k="1">적외선 온도계</button></div></div>
+  <div class="card" id="c5"><span class="big">재는 방법은 달라도 거의 같은 온도를 알려 줘요!</span>모양이 다른 네 온도계가 모두 온도를 숫자로 알려 줬어요.</div>
+  <div class="words" id="w5"><div class=""><b>적외선</b>물체가 내보내는, 눈에 보이지 않는 빛</div><div class="m"><b>어디에 쓰여요</b>이마에 대지 않는 체온계도 적외선으로 몸의 온도를 재요.</div></div>
+</section>
+
+<!-- 6. O/X · 낱말 퀴즈 -->
+<section class="panel" id="p6">
+  <div class="coach"><svg viewBox="-60 -60 120 120"><use href="#pIcon"/></svg><div class="bubble" id="b6">다섯 가지 활동을 떠올려 봐요. <br>O/X를 고르고, 알맞은 낱말을 눌러요!</div></div>
+  <div class="dots" id="dots6"></div>
+  <div class="qbox" id="q6"></div>
+  <div class="ox" id="ox6"><button class="oxb o" id="o6" aria-label="맞아요">O</button><button class="oxb x" id="x6" aria-label="틀려요">X</button></div>
+  <div class="qwords" id="qw6"></div>
+  <div class="qfb" id="fb6" aria-live="polite"></div>
+  <div class="row"><button class="bbtn org pulse" id="nx6" hidden>다음 문제 ▶</button><button class="bbtn white" id="re6" hidden>다시 하기</button></div>
+  <div class="card" id="c6"><span class="big">모든 문제를 풀었어요!</span>온도 · 온도계 · 부피 · 적외선! 손은 비교해서 느끼고, 온도계는 숫자로 알려 줘요.</div>
+</section>
+</main>
+
+<footer>
+  <div class="brand">어게인 실험과학 수학학원</div>
+  <div class="tel">교육문의 010.2976.5774</div>
+</footer>
+<div class="toast" id="toast"></div>
+<canvas id="fx"></canvas>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const rand = (a, b) => a + Math.random() * (b - a);
+const lerp = (a, b, t) => a + (b - a) * t;
+const show = (el, on) => el.style.display = on ? '' : 'none';
+const NS = 'http://www.w3.org/2000/svg';
+
+/* ---------- 소리 ---------- */
+let ac;
+const audio = () => { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); return ac; };
+function tone(f, d = .15, type = 'sine', at = 0, v = .18, f2) {
+  try {
+    const a = audio(), t = a.currentTime + at, o = a.createOscillator(), g = a.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+    g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d);
+    o.connect(g).connect(a.destination); o.start(t); o.stop(t + d);
+  } catch (e) {}
+}
+const sfx = {
+  pop: () => { tone(520, .09, 'triangle'); tone(780, .1, 'triangle', .06); },
+  good: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, .25, 'triangle', i * .09)),
+  win: () => [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => tone(f, .3, 'triangle', i * .1)),
+  bad: () => { tone(300, .18, 'triangle', 0, .12); tone(220, .28, 'triangle', .15, .12); },
+};
+
+/* ---------- 반짝이 · 꽃가루 ---------- */
+const cv = $('#fx'), cx = cv.getContext('2d');
+let parts = [], running = false;
+const COLORS = ['#ffc933', '#3a9ae0', '#ffe58a', '#6dbff0', '#ffffff', '#bfe4fb'];
+function resizeFx() { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; }
+addEventListener('resize', resizeFx); resizeFx();
+function sparkle(x, y, n = 22) {
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * 6.28, sp = rand(3, 8);
+    parts.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 2, r: 0, vr: .2, s: rand(7, 12), c: COLORS[i % 4], life: 50, star: true });
+  }
+  kick();
+}
+function confetti() {
+  for (let i = 0; i < 140; i++) parts.push({ x: rand(0, innerWidth), y: rand(-200, -10), vx: rand(-1.5, 1.5), vy: rand(1, 4), r: rand(0, 6), vr: rand(-.2, .2), s: rand(6, 11), c: COLORS[i % 6], life: 200, star: false });
+  kick();
+}
+function kick() { if (!running) { running = true; requestAnimationFrame(fxLoop); } }
+function fxLoop() {
+  const k = devicePixelRatio; cx.clearRect(0, 0, cv.width, cv.height);
+  parts = parts.filter(p => p.life-- > 0 && p.y < innerHeight + 40);
+  for (const p of parts) {
+    p.vy += p.star ? .14 : .03; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+    cx.save(); cx.translate(p.x * k, p.y * k); cx.rotate(p.r); cx.globalAlpha = Math.min(1, p.life / 20); cx.fillStyle = p.c;
+    if (p.star) { cx.beginPath(); for (let i = 0; i < 10; i++) { const rr = (i % 2 ? p.s / 2.4 : p.s) * k, a = i * Math.PI / 5; cx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } cx.fill(); }
+    else { cx.fillRect(-p.s * k / 2, -p.s * k / 4, p.s * k, p.s * k / 2); }
+    cx.restore();
+  }
+  if (parts.length) requestAnimationFrame(fxLoop); else { running = false; cx.clearRect(0, 0, cv.width, cv.height); }
+}
+// 보상: 온도계, 튜브, 펭귄 온도계가 둥실둥실 날아오름
+const FLY = i => `<svg viewBox="-60 -60 120 120"><use href="#${['pIcon', 'planeIcon', 'popIcon'][i % 3]}"/></svg>`;
+function celebrate() {
+  sfx.win(); confetti();
+  for (let i = 0; i < 8; i++) {
+    const b = document.createElement('div'); b.className = 'fly';
+    b.style.left = rand(4, 88) + 'vw';
+    b.style.animationDuration = rand(3.2, 5) + 's'; b.style.animationDelay = rand(0, 1.2) + 's';
+    b.innerHTML = FLY(i);
+    b.addEventListener('animationend', e => e.target === b && b.remove()); document.body.appendChild(b);
+  }
+}
+
+/* ---------- 공통 ---------- */
+function coach(id, html) { const el = $(id); el.classList.remove('new'); void el.offsetWidth; el.classList.add('new'); el.innerHTML = html.replace(/<br>/g, ' <br>'); }
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2000); }
+function showCard(id) { const c = $(id); c.classList.remove('on'); void c.offsetWidth; c.classList.add('on'); setTimeout(() => c.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 300); }
+function setCap(el, t, cls) { el.hidden = !t; el.textContent = t; el.className = 'cap' + (cls ? ' ' + cls : ''); }
+const tabs = $$('.tab'), panels = $$('.panel');
+function finish(i, card) { showCard(card); if (!tabs[i].classList.contains('done')) { tabs[i].classList.add('done'); celebrate(); } else sfx.good(); }
+function openTab(i) {
+  tabs.forEach((x, j) => x.classList.toggle('on', j === i));
+  panels.forEach((p, j) => p.classList.toggle('on', j === i));
+}
+tabs.forEach((t, i) => t.onclick = () => { openTab(i); sfx.pop(); });
+// 주소 끝에 #1~#6 를 붙이면 그 탭이 바로 열림
+{ const h = +location.hash.slice(1); if (h >= 1 && h <= 6) openTab(h - 1); }
+$('#share').onclick = async () => {
+  const url = location.href;
+  if (navigator.share) { try { await navigator.share({ title: '온도와 온도계', text: '어게인 실험과학 수학학원 · 온도 · 부피 · 온도계 · 적외선', url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(url); }
+  catch (e) { const ta = document.createElement('textarea'); ta.value = url; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+  toast('주소가 복사됐어요');
+};
+const loops = [];
+const loop = (i, fn) => loops.push([i, fn]);
+let lastT = performance.now();
+requestAnimationFrame(function frame(now) {
+  const dt = Math.min(40, now - lastT); lastT = now;
+  for (const [i, fn] of loops) if (panels[i].classList.contains('on')) fn(dt, now);
+  requestAnimationFrame(frame);
+});
+function tween(ms, fn, done) {
+  const t0 = performance.now();
+  requestAnimationFrame(function f(now) { const q = Math.min(1, (now - t0) / ms); fn(1 - Math.pow(1 - q, 3)); if (q < 1) requestAnimationFrame(f); else done && done(); });
+}
+const dist = (a, b, c, d) => Math.hypot(a - c, b - d);
+// 끌기: 누른 채 움직이기 (pointer 이벤트)
+function dragOn(svg, el, h) {
+  el.addEventListener('pointerdown', e => {
+    if (h.can && !h.can()) return;
+    e.preventDefault(); audio();
+    try { svg.setPointerCapture(e.pointerId); } catch (_) {}
+    const M = svg.getScreenCTM().inverse(), pt = ev => new DOMPoint(ev.clientX, ev.clientY).matrixTransform(M); // 끄는 동안 화면이 밀려도 튀지 않게 처음 자리로 셈
+    const mv = ev => h.move(pt(ev), ev);
+    const up = ev => { svg.removeEventListener('pointermove', mv); svg.removeEventListener('pointerup', up); svg.removeEventListener('pointercancel', up); h.end && h.end(pt(ev), ev); };
+    svg.addEventListener('pointermove', mv); svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
+    h.start && h.start(pt(e), e);
+  });
+}
+
+/* ---------- 이 앱에서 함께 쓰는 것 ---------- */
+const attr = (el, o) => { for (const k in o) el.setAttribute(k, o[k]); };
+const AIR = '#f08a00';
+// 화살표 : (x,y)에서 시작해 ang(도) 방향으로 len만큼
+function arrow(x, y, ang, len, w = 18, c = AIR) {
+  const h = w * 1.5, n = len - h;
+  return `<path transform="translate(${x} ${y}) rotate(${ang})" d="M0 ${-w / 2} H${n} V${-w * 1.15} L${len} 0 L${n} ${w * 1.15} V${w / 2} H0Z" fill="${c}" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>`;
+}
+// 같은 말은 다시 띄우지 않는 도움말
+function sayer(id) { let last; return h => { if (h !== last) { last = h; coach(id, h); } }; }
+function pills(id, names) {
+  const box = $(id), done = new Set();
+  const draw = () => box.innerHTML = names.map((n, i) => `<span class="${done.has(i) ? 'ok' : ''}">${done.has(i) ? '✔ ' : ''}${n}</span>`).join('');
+  draw();
+  return { has: i => done.has(i), all: () => done.size === names.length, reset() { done.clear(); draw(); },
+    add(i) { if (done.has(i)) return false; done.add(i); draw(); sfx.good(); return true; } };
+}
+function picker(id, fn) { const bs = [...$(id).children]; bs.forEach(b => b.onclick = () => { sfx.pop(); fn(b.dataset.k); }); return k => bs.forEach(b => { b.classList.toggle('on', b.dataset.k === k); b.setAttribute('aria-pressed', b.dataset.k === k); }); }
+const hideEnd = i => ['#c' + i, '#w' + i, '#cmp' + i].forEach(s => $(s) && $(s).classList.remove('on'));
+const BLUE = '#1f78bd', TABLE = 646;
+const txt = (x, y, t, c, an = 'middle', cls = 't') => `<text class="${cls}" x="${x}" y="${y}" text-anchor="${an}" fill="${c}">${t}</text>`;
+const badge = (x, y, n) => n ? `<circle cx="${x}" cy="${y}" r="62" fill="#fff7d9" stroke="#ffc933" stroke-width="8"/><text x="${x}" y="${y + 25}" text-anchor="middle" font-family="Jua" font-size="72" fill="#8a6400">${n}</text>` : '';
+const end = (i, msg, say) => setTimeout(() => { finish(i - 1, '#c' + i); $('#w' + i).classList.add('on'); say(msg); }, 1300);
+const ease = q => q * q * (3 - 2 * q);
+const tri = v => Math.abs((v % 2 + 2) % 2 - 1);   // 0~1을 오가는 값
+const gas = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="#aab4bd" fill-opacity=".2" stroke="#7d8a95" stroke-width="4" stroke-dasharray="12 9"/>`;
+// 끌어 옮기는 물건 : 제자리(home) · 붓는 자리 · 기울기
+function mover(home) { return { x: home[0], y: home[1], a: 0, tx: home[0], ty: home[1], ta: 0, drag: false }; }
+function moveTo(o, dt) { if (o.drag) return; const k = Math.min(1, dt / 110); o.x += (o.tx - o.x) * k; o.y += (o.ty - o.y) * k; o.a += (o.ta - o.a) * k; }
+const place = (el, o, piv) => el.setAttribute('transform', `translate(${o.x} ${o.y}) rotate(${o.a} ${piv[0]} ${piv[1]})`);
+
+// 질문 상자 : 맞는 답(right)을 누르면 onOk
+function asker(id, right, onOk) {
+  const box = $(id), bs = [...box.querySelectorAll('button')]; let lock = false;
+  bs.forEach(b => b.onclick = e => {
+    if (lock) return; audio();
+    if (b.dataset.k === right) { lock = true; b.classList.add('ok'); sparkle(e.clientX, e.clientY, 18); onOk(); }
+    else { sfx.bad(); b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); toast('다시 생각해 봐요'); }
+  });
+  return {
+    show() { if (!box.classList.contains('on')) { box.classList.add('on'); setTimeout(() => box.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 300); } },
+    reset() { lock = false; bs.forEach(b => b.classList.remove('ok', 'no')); box.classList.remove('on'); }
+  };
+}
+const endAll = i => { hideEnd(i); $('#ask' + i) && $('#ask' + i).classList.remove('on'); };
+
+/* ---------- 이번 주 그림 ---------- */
+const COLD = '#8fcdf5', MIDC = '#bfe6cf', HOT = '#ffb199', SK = '#ffd9b8', SKL = '#c98b5e';
+const glass = (cx, y, w, h, l, c) => { const b = w * .4, t = w / 2, ww = b + (t - b) * l, yt = y - h, yw = y - h * l;
+  return `<path d="M${cx - ww} ${yw}L${cx - b} ${y}H${cx + b}L${cx + ww} ${yw}Z" fill="${c}" fill-opacity=".55"/><ellipse cx="${cx}" cy="${yw}" rx="${ww}" ry="${w * .05}" fill="${c}" fill-opacity=".8"/><path d="M${cx - t} ${yt}L${cx - b} ${y}H${cx + b}L${cx + t} ${yt}" fill="none" stroke="#7f97a8" stroke-width="6" stroke-linejoin="round"/><ellipse cx="${cx}" cy="${yt}" rx="${t}" ry="${w * .055}" fill="none" stroke="#7f97a8" stroke-width="5"/>`; };
+const finger = (x, y, f = 1) => `<g transform="translate(${x} ${y}) scale(${2 * f} 2)"><path d="M-30 -135H28V-96H-30z" fill="#5aa7dd" stroke="#3b6f96" stroke-width="2"/><rect x="-32" y="-100" width="62" height="52" rx="18" fill="${SK}" stroke="${SKL}" stroke-width="2.4"/><path d="M-10 -56V-10A10 10 0 0 0 10 -10V-56" fill="${SK}" stroke="${SKL}" stroke-width="2.4"/><path d="M12 -50V-66M-12 -52V-66" stroke="${SKL}" stroke-width="2.2" stroke-linecap="round"/><path d="M-5 -13a5 7 0 0 1 10 0v5a5 5 0 0 1 -10 0z" fill="#fff1e6"/></g>`;
+const lcd = (x, y, t, s = 1, c = '#2f3a44') => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-92" y="-54" width="184" height="108" rx="18" fill="${c}"/><rect x="-74" y="-38" width="148" height="76" rx="8" fill="#d5e6d2"/><text x="0" y="22" text-anchor="middle" font-family="Jua" font-size="58" fill="#1c262e">${t}</text></g>`;
+const speech = (x, y, t, c, bg) => { const w = t.length * 38 + 50; return `<rect x="${x - w / 2}" y="${y - 44}" width="${w}" height="70" rx="35" fill="${bg}" stroke="${c}" stroke-width="5"/>` + txt(x, y + 7, t, c, 'middle', 't s'); };
+
+/* =========== 1. 두 손가락 =========== */
+(() => {
+  const g = $('#g1'), cap = $('#cap1'), go = $('#go1'), mid = $('#mid1'), say = sayer('#b1'), Pl = pills('#cnt1', ['찬물 · 따뜻한 물', '미지근한 물']);
+  let st, T, k, ended;   // st 0 위에서 기다림 1 담그는 중 2 다 담금 3 옮기는 중 4 미지근한 물
+  const A = asker('#ask1', '1', () => { ended = true; end(1, '손은 <b>방금 전과 비교</b>해서 느끼고,<br>온도계는 <b>숫자</b>로 알려 줘요.', say); });
+  go.onclick = () => { audio(); if (st) return; sfx.pop(); st = 1; T = 0; go.disabled = true; };
+  mid.onclick = () => { audio(); if (st !== 2) return; sfx.pop(); st = 3; T = 0; mid.disabled = true; };
+  loop(0, dt => {
+    T += dt;
+    if (st === 1 && T > 3600) { st = 2; Pl.add(0); mid.disabled = false; }
+    if (st === 3 && T > 1500) { st = 4; Pl.add(1); A.show(); }
+    const dn = st === 0 ? 0 : st === 1 ? ease(clamp(T / 500, 0, 1)) : 1, q = st === 3 ? T / 1500 : st === 4 ? 1 : 0;
+    const x1 = lerp(200, 540, ease(q)), x2 = lerp(1000, 660, ease(q)), up = Math.sin(q * Math.PI) * 210, y = lerp(430, 575, dn) - up;
+    let o = finger(x1, y) + finger(x2, y, -1);
+    o += glass(200, 640, 250, 230, .62, COLD) + glass(600, 640, 330, 230, .62, MIDC) + glass(1000, 640, 250, 230, .62, HOT);
+    o += txt(200, 712, '찬물 15도', '#2476b8', 'middle', 't s') + txt(600, 712, '미지근한 물 25도', '#2b7a52', 'middle', 't s') + txt(1000, 712, '따뜻한 물 38도', '#c25400', 'middle', 't s');
+    if (st === 1) o += txt(600, 200, Math.min(30, Math.round(T / 3600 * 30)) + '초', '#c25400');
+    if (st === 4) o += speech(400, 330, '따뜻해!', '#c25400', '#fff0c2') + speech(800, 330, '차가워!', '#2476b8', '#e3f3fd') + lcd(600, 110, '25도');
+    g.innerHTML = o;
+    setCap(cap, st === 4 ? '찬물에 있던 손가락은 "따뜻해!", 따뜻한 물에 있던 손가락은 "차가워!"' : st === 1 ? '두 손가락을 서로 다른 물에 담갔어요.' : '', st === 4 ? 'hot' : '');
+    if (ended) return;
+    say(st === 0 ? '왼손가락은 <b>찬물</b>에, 오른손가락은 <b>따뜻한 물</b>에!<br><b>30초 담그기</b>를 눌러요.' : st === 1 ? '30초 동안 가만히 담가요…' : st === 2 ? '이제 두 손가락을 함께 옮겨요.<br>느낌이 똑같을까요? <b>미지근한 물로</b>를 눌러요.' : st === 3 ? '함께 옮겨요…' : '같은 물인데 <b>느낌이 서로 달라요!</b><br>아래 질문에 답해요.');
+  });
+  function reset() { st = 0; T = 0; ended = false; go.disabled = false; mid.disabled = true; Pl.reset(); A.reset(); hideEnd(1); }
+  $('#re1').onclick = () => { sfx.pop(); reset(); }; reset();
+})();
+
+/* =========== 2. 온도 읽기 =========== */
+(() => {
+  const g = $('#g2'), cap = $('#cap2'), rg = $('#r2'), say = sayer('#b2'), N = ['얼음물', '우리 몸', '끓는 물'], V = [0, 37, 100], E = ['는', '은', '은'], Pl = pills('#cnt2', ['얼음물 약 0도', '우리 몸 약 37도', '끓는 물 약 100도']);
+  let v, tgt, cur, ended;
+  const Y = t => 590 - t * 4.7;
+  const A = asker('#ask2', '0', () => { ended = true; end(2, '따뜻한 정도를 숫자로 말하면<br>누구나 <b>똑같이</b> 알아들어요.', say); });
+  const mark = picker('#pick2', k => { cur = +k; mark(k); tgt = V[cur]; });
+  rg.oninput = () => { v = +rg.value; tgt = null; if (cur >= 0) { cur = -1; mark('x'); } V.forEach((t, i) => { if (Math.abs(v - t) <= 1) { cur = i; mark(String(i)); if (Pl.add(i) && Pl.all()) A.show(); } }); };
+  loop(1, dt => {
+    if (tgt !== null) { const d = tgt - v; if (Math.abs(d) < .4) { v = tgt; tgt = null; if (Pl.add(cur) && Pl.all()) A.show(); } else v += Math.sign(d) * Math.min(Math.abs(d), dt * .05); rg.value = v; }
+    let o = `<rect x="330" y="70" width="80" height="570" rx="40" fill="#fff" stroke="#6c7a8a" stroke-width="7"/><circle cx="370" cy="645" r="58" fill="#e8453c" stroke="#6c7a8a" stroke-width="7"/><path d="M370 640V${Y(v)}" stroke="#e8453c" stroke-width="30"/>`;
+    for (let i = 0; i <= 10; i++) { const y = Y(i * 10); o += `<path d="M412 ${y}H${i % 5 ? 440 : 462}" stroke="#6c7a8a" stroke-width="6" stroke-linecap="round"/>`; if (i % 5 === 0) o += txt(476, y + 14, i * 10, '#33414f', 'start', 't s'); }
+    o += `<path d="M326 ${Y(v)}L282 ${Y(v) - 24}V${Y(v) + 24}Z" fill="${AIR}"/>` + txt(268, Y(v) + 16, Math.round(v) + '도', '#c25400', 'end');
+    const i = V.findIndex(t => Math.abs(v - t) <= 1), X = 860;
+    if (i === 0) o += glass(X, 600, 300, 330, .7, COLD) + [[-50, 400, 12], [40, 390, -14], [-5, 450, 30]].map(([a, b, c]) => `<rect x="${X + a - 36}" y="${b - 36}" width="72" height="72" rx="12" fill="#f2fbff" stroke="#8ccdf2" stroke-width="5" transform="rotate(${c} ${X + a} ${b})"/>`).join('');
+    else if (i === 1) o += `<circle cx="${X}" cy="290" r="78" fill="${SK}" stroke="${SKL}" stroke-width="6"/><path d="M${X - 80} 280C${X - 80} 170 ${X + 80} 170 ${X + 80} 280C${X + 40} 235 ${X - 40} 235 ${X - 80} 280Z" fill="#5a3b25"/><path d="M${X - 130} 600V470Q${X - 130} 385 ${X - 50} 385H${X + 50}Q${X + 130} 385 ${X + 130} 470V600Z" fill="#7fc4e8" stroke="#3f8fbf" stroke-width="6"/>`;
+    else if (i === 2) o += `<path d="M${X - 150} 380H${X + 150}V560Q${X + 150} 600 ${X + 110} 600H${X - 110}Q${X - 150} 600 ${X - 150} 560Z" fill="#aab4bd" stroke="#6c7a8a" stroke-width="7"/><path d="M${X - 190} 430H${X - 150}M${X + 150} 430H${X + 190}" stroke="#6c7a8a" stroke-width="20" stroke-linecap="round"/><ellipse cx="${X}" cy="380" rx="150" ry="26" fill="${COLD}" stroke="#6c7a8a" stroke-width="6"/>` + [-80, 0, 80].map((a, j) => { const w = 14 * Math.sin(performance.now() / 260 + j); return `<path d="M${X + a} 345q${20 + w} -35 0 -70t0 -70" fill="none" stroke="#b8c6d1" stroke-width="12" stroke-linecap="round"/>`; }).join('');
+    else o += txt(X, 400, '어떤 것의 온도일까요?', '#6c7a8a', 'middle', 't s');
+    if (i >= 0) o += txt(X, 700, `${N[i]} 약 ${V[i]}도`, '#2476b8');
+    g.innerHTML = o;
+    setCap(cap, i >= 0 ? `${N[i]}${E[i]} 약 ${V[i]}도예요.` : '', i === 2 ? 'hot' : 'cold');
+    if (ended) return;
+    say(Pl.all() ? '세 가지 온도를 모두 읽었어요!<br>아래 질문에 답해요.' : '<b>빨간 줄의 끝</b>이 가리키는 눈금을 읽어요.<br>얼음물, 우리 몸, 끓는 물의 온도를 찾아봐요.');
+  });
+  function reset() { v = 20; tgt = null; cur = -1; mark('x'); rg.value = 20; ended = false; Pl.reset(); A.reset(); hideEnd(2); }
+  $('#re2').onclick = () => { sfx.pop(); reset(); }; reset();
+})();
+
+/* =========== 3. 빵빵한 튜브 =========== */
+(() => {
+  const g = $('#g3'), cap = $('#cap3'), say = sayer('#b3'), Pl = pills('#cnt3', ['햇볕 아래', '냉장고 속']);
+  let m, q, hold, ended; const DOT = [...Array(26)].map((_, i) => ({ a: i / 26 * 6.283, r: rand(-1, 1), p: rand(0, 6.28), d: i % 2 ? 1 : -1 }));
+  const A = asker('#ask3', '1', () => { ended = true; end(3, '따뜻해지면 공기의 <b>부피가 늘어나요</b>.<br>차가워지면 부피가 줄어들어요.', say); });
+  const mark = picker('#pick3', k => { m = +k; hold = 0; mark(k); });
+  let ph = 0;
+  loop(2, dt => {
+    const to = m === 0 ? 1 : m === 1 ? -1 : 0; q += clamp(to - q, -dt / 1700, dt / 1700); ph += dt * (.0009 + .0006 * (q + 1));
+    if (m >= 0 && Math.abs(q - to) < .01) { hold += dt; if (hold > 500 && Pl.add(m) && Pl.all()) A.show(); }
+    const R = 185, w = 62 + 22 * q, CX = 600, CY = 400;
+    let o = m === 1 ? `<rect x="250" y="60" width="700" height="610" rx="40" fill="#f3fafe" stroke="#9fc4da" stroke-width="10"/><path d="M270 640H930" stroke="#c9e0ed" stroke-width="10"/>` + txt(600, 122, '냉장고 속', '#2476b8', 'middle', 't s') : '';
+    if (m === 0) { const t = performance.now() / 4000; o += `<g transform="translate(1010 140) rotate(${t * 60 % 360})">${[...Array(10)].map((_, i) => `<path d="M0 -88V-112" transform="rotate(${i * 36})" stroke="#ffc933" stroke-width="14" stroke-linecap="round"/>`).join('')}</g><circle cx="1010" cy="140" r="68" fill="#ffd84d" stroke="#f0a800" stroke-width="6"/>`; }
+    const wav = q < -.2 ? 9 * (-q) : 0; let p1 = '', p2 = '';
+    for (let i = 0; i <= 90; i++) { const a = i / 90 * 6.2832, f = wav * Math.sin(a * 9); p1 += (i ? 'L' : 'M') + (CX + (R + w + f) * Math.cos(a)).toFixed(1) + ' ' + (CY + (R + w + f) * Math.sin(a)).toFixed(1); p2 += (i ? 'L' : 'M') + (CX + (R - w - f * .6) * Math.cos(a)).toFixed(1) + ' ' + (CY + (R - w - f * .6) * Math.sin(a)).toFixed(1); }
+    o += `<path d="${p1}Z${p2}Z" fill="#ffd9cf" fill-rule="evenodd" stroke="#e0603a" stroke-width="9" stroke-linejoin="round"/>`;
+    for (const d of DOT) { const a = d.a + d.d * ph * .35, r = R + (w - 18) * Math.sin(d.p + ph * 2.2) * (.55 + .4 * Math.abs(d.r)); o += `<circle cx="${(CX + r * Math.cos(a)).toFixed(1)}" cy="${(CY + r * Math.sin(a)).toFixed(1)}" r="9" fill="#3a9ae0"/>`; }
+    o += txt(200, 712, '파란 점은 튜브 속 공기', '#2476b8', 'start', 't s');
+    if (q > .8) for (const a of [0, 90, 180, 270]) o += arrow(CX + (R + w + 14) * Math.cos(a * Math.PI / 180), CY + (R + w + 14) * Math.sin(a * Math.PI / 180), a, 62, 18);
+    g.innerHTML = o;
+    setCap(cap, m < 0 ? '' : q > .8 ? '공기의 부피가 늘어나 튜브가 빵빵해졌어요!' : q < -.8 ? '공기의 부피가 줄어들어 튜브가 쭈글쭈글해졌어요.' : m === 0 ? '튜브 속 공기가 따뜻해지고 있어요…' : '튜브 속 공기가 차가워지고 있어요…', m === 1 ? 'cold' : 'hot');
+    if (ended) return;
+    say(m < 0 ? '물놀이 튜브 속에는 공기가 들어 있어요.<br><b>햇볕 아래</b>에 두면 어떻게 될까요?' : Pl.all() ? '파란 점의 수는 <b>그대로</b>예요!<br>아래 질문에 답해요.' : m === 0 ? '햇볕을 받으면 튜브가 어떻게 되는지 봐요.<br>다 보면 <b>냉장고 속</b>도 눌러 봐요.' : '차가워지면 튜브가 어떻게 되는지 봐요.<br>다 보면 <b>햇볕 아래</b>도 눌러 봐요.');
+  });
+  function reset() { m = -1; q = 0; hold = 0; mark('x'); ended = false; Pl.reset(); A.reset(); hideEnd(3); }
+  $('#re3').onclick = () => { sfx.pop(); reset(); }; reset();
+})();
+
+/* =========== 4. 펭귄 온도계 =========== */
+(() => {
+  const g = $('#g4'), cap = $('#cap4'), say = sayer('#b4'), Pl = pills('#cnt4', ['따뜻한 물', '찬물']);
+  let m, q, x, y, hold, ended; const HX = 600, CXS = [240, 960];
+  const DOT = [...Array(14)].map(() => ({ x: rand(-1, 1), y: rand(0, 1), a: rand(0, 6.28) })); let ph = 0;
+  const A = asker('#ask4', '1', () => { ended = true; end(4, '병 속 <b>공기의 부피</b>가 달라져서<br>빨대 속 물이 움직였어요.', say); });
+  const mark = picker('#pick4', k => { m = +k; hold = 0; mark(k); });
+  loop(3, dt => {
+    const tx = m < 0 ? HX : CXS[m]; const far = Math.abs(x - tx) > 4;
+    y += clamp((far ? 470 : m < 0 ? 636 : 618) - y, -dt * .5, dt * .5); if (far && y < 480) x += clamp(tx - x, -dt * .6, dt * .6); if (!far) x = tx;
+    const inW = m >= 0 && !far && y > 600, to = m === 0 ? 1 : -1;
+    if (inW) { q += clamp(to - q, -dt / 2600, dt / 2600); if (Math.abs(q - to) < .01) { hold += dt; if (hold > 300 && Pl.add(m) && Pl.all()) A.show(); } }
+    ph += dt * (.0012 + .0008 * (q + 1));
+    const bt = y - 190, liq = y - 62 - 6 * -q, top = lerp(y - 250, y - 480, (q + 1) / 2) ;   // 병 어깨 · 병 속 물 · 빨대 속 물 높이
+    let o = '';
+    o += `<path d="M${x - 78} ${y - 8}Q${x - 78} ${y} ${x - 70} ${y}H${x + 70}Q${x + 78} ${y} ${x + 78} ${y - 8}V${bt + 22}Q${x + 78} ${bt} ${x + 36} ${bt - 16}V${bt - 44}H${x - 36}V${bt - 16}Q${x - 78} ${bt} ${x - 78} ${bt + 22}Z" fill="#fff" fill-opacity=".85" stroke="#7f97a8" stroke-width="6"/>`;
+    o += `<path d="M${x - 75} ${liq}H${x + 75}V${y - 8}Q${x + 75} ${y - 3} ${x + 70} ${y - 3}H${x - 70}Q${x - 75} ${y - 3} ${x - 75} ${y - 8}Z" fill="#e8344a" fill-opacity=".85"/>`;
+    for (const d of DOT) { const px = x + 60 * Math.sin(d.a + ph * (1 + d.y)), py = lerp(bt + 26, liq - 14, .5 + .5 * Math.sin(d.a * 2 + ph * 1.7 * (1 + d.x * .3))); if (Math.abs(px - x) > 14) o += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="7" fill="#3a9ae0"/>`; }
+    const pf = bt - 70, tp = pf - 262;
+    o += `<use href="#peng" transform="translate(${x} ${pf}) scale(2.35)"/>`;
+    o += `<rect x="${x - 11}" y="${tp}" width="22" height="${y - 16 - tp}" rx="4" fill="#fff" fill-opacity=".92" stroke="#7d95a5" stroke-width="4"/><rect x="${x - 7}" y="${top}" width="14" height="${y - 20 - top}" fill="#e8344a"/>`;
+    o += `<rect x="${x - 44}" y="${bt - 66}" width="88" height="38" rx="9" fill="#ef4f86" stroke="#b52a5c" stroke-width="4"/>`;
+    if (inW && Math.abs(q - to) > .02) o += arrow(x + 150, m === 0 ? pf - 20 : pf - 170, m === 0 ? -90 : 90, 130, 24);
+    o += glass(CXS[0], 640, 280, 170, .75, HOT) + glass(CXS[1], 640, 280, 170, .75, COLD) + txt(CXS[0], 712, '따뜻한 물', '#c25400', 'middle', 't s') + txt(CXS[1], 712, '찬물', '#2476b8', 'middle', 't s') + (m < 0 ? txt(HX, 712, '파란 점은 병 속 공기', '#2476b8', 'middle', 't s') : '');
+    g.innerHTML = o;
+    setCap(cap, !inW ? '' : Math.abs(q - to) > .02 ? (m === 0 ? '병 속 공기가 따뜻해져 부피가 늘어나요…' : '병 속 공기가 차가워져 부피가 줄어들어요…') : m === 0 ? '늘어난 공기가 색 물을 눌러 빨대 속 물이 올라갔어요!' : '공기의 부피가 줄어들어 빨대 속 물이 내려갔어요!', m === 1 ? 'cold' : 'hot');
+    if (ended) return;
+    say(m < 0 ? '펭귄 온도계를 어느 물에 담글까요?<br><b>따뜻한 물</b>이나 <b>찬물</b>을 눌러요.' : Pl.all() ? '빨대 속 물이 올라가고 내려갔어요!<br>아래 질문에 답해요.' : `빨대 속 <b>빨간 물</b>을 잘 봐요.<br>다 보면 <b>${m === 0 ? '찬물' : '따뜻한 물'}</b>도 눌러 봐요.`);
+  });
+  function reset() { m = -1; q = -.3; x = HX; y = 636; hold = 0; mark('x'); ended = false; Pl.reset(); A.reset(); hideEnd(4); }
+  $('#re4').onclick = () => { sfx.pop(); reset(); }; reset();
+})();
+
+/* =========== 5. 네 온도계 =========== */
+(() => {
+  const g = $('#g5'), cap = $('#cap5'), say = sayer('#b5'), N = ['막대', '디지털', '띠', '적외선'], VAL = [38, 38, 37, 37], DUR = [5200, 3000, 2200, 250], Pl = pills('#cnt5', N);
+  const HOW = ['빨간 액체의 부피가 늘어나 빨간 줄이 올라가요. 멈출 때까지 기다려요.', '물에 담근 쇠 끝이 온도를 느끼면 화면에 숫자가 나와요.', '온도에 따라 색이 바뀌어요. 가장 또렷한 칸을 읽어요.', '물이 내보내는 적외선을 받아서 바로 숫자가 나와요.'];
+  let m, T, got, ended;
+  const A = asker('#ask5', '1', () => { ended = true; end(5, '방법은 달라도 네 온도계가<br><b>거의 같은 온도</b>를 알려 줬어요.', say); });
+  const mark = picker('#pick5', k => { m = +k; T = 0; mark(k); });
+  loop(4, dt => {
+    if (m >= 0) { T += dt; if (T > DUR[m] && got[m] === undefined) { got[m] = VAL[m]; Pl.add(m); if (Pl.all()) setTimeout(() => A.show(), 900); } }
+    const q = m < 0 ? 0 : clamp(T / DUR[m], 0, 1), e = 1 - (1 - q) ** 2, X = 400; let o = '';
+    if (m === 0) { const ty = lerp(500, 270, e); o += `<rect x="${X - 26}" y="90" width="52" height="520" rx="26" fill="#fff" stroke="#6c7a8a" stroke-width="6"/><circle cx="${X}" cy="582" r="18" fill="#e8453c"/><path d="M${X} 582V${ty}" stroke="#e8453c" stroke-width="14"/>` + [...Array(12)].map((_, i) => `<path d="M${X + 10} ${150 + i * 30}H${X + 24}" stroke="#6c7a8a" stroke-width="4"/>`).join(''); }
+    if (m === 1) o += `<path d="M260 140C420 100 ${X} 260 ${X} 440" fill="none" stroke="#2f3a44" stroke-width="10"/><rect x="${X - 13}" y="430" width="26" height="140" rx="13" fill="#c9d2d9" stroke="#6c7a8a" stroke-width="5"/>`;
+    o += glass(X, 640, 420, 330, .72, HOT);
+    if (m === 1) o += lcd(190, 150, Math.round(lerp(21, 38, e)), 1.25);
+    if (m === 2) o += `<rect x="${X - 170}" y="470" width="340" height="82" rx="10" fill="#1f2428"/>` + [33, 35, 37, 39, 41].map((n, i) => { const on = i === 2 ? e : i === 1 || i === 3 ? e * .25 : 0; return `<rect x="${X - 163 + i * 66}" y="478" width="60" height="66" rx="6" fill="#2e353a"/><rect x="${X - 163 + i * 66}" y="478" width="60" height="66" rx="6" fill="#3fd07a" opacity="${on}"/><text x="${X - 133 + i * 66}" y="524" text-anchor="middle" font-family="Jua" font-size="36" fill="${on > .6 ? '#06331a' : '#98a2a8'}">${n}</text>`; }).join('');
+    if (m === 3) { for (let i = 0; i < 4; i++) { const w = ((performance.now() / 900 + i / 4) % 1); o += `<path d="M${X - 40} ${395 - w * 130}q20 -16 40 0t40 0" fill="none" stroke="#f0554b" stroke-width="7" stroke-linecap="round" opacity="${1 - w}"/>`; }
+      o += `<path d="M${X - 46} 250H${X + 46}V120Q${X + 46} 84 ${X + 10} 84H${X - 46}Z" fill="#fff" stroke="#5b6b78" stroke-width="6"/><rect x="${X - 32}" y="240" width="64" height="22" rx="8" fill="#39444d"/><path d="M${X + 46} 130L${X + 190} 160L${X + 178} 228L${X + 46} 190Z" fill="#4c9fd6" stroke="#2b6b98" stroke-width="6" stroke-linejoin="round"/><rect x="${X + 70}" y="192" width="36" height="24" rx="8" fill="#f07a1e"/>` + (q >= 1 ? lcd(190, 150, '37', 1.1, '#4c9fd6') : ''); }
+    o += txt(X, 712, '똑같은 따뜻한 물', '#c25400', 'middle', 't s');
+    N.forEach((n, i) => { const y = 60 + i * 158, on = got[i] !== undefined; o += `<rect x="760" y="${y}" width="390" height="134" rx="26" fill="${on ? '#dff4fd' : '#fff'}" stroke="${m === i ? '#ffc933' : on ? '#86cdf2' : '#bfe4fb'}" stroke-width="7"/>` + txt(790, y + 82, n, '#33414f', 'start', 't s') + txt(1122, y + 86, on ? got[i] + '도' : '?', on ? '#2476b8' : '#9aa9b6', 'end'); });
+    g.innerHTML = o;
+    setCap(cap, m < 0 ? '' : HOW[m], 'hot');
+    if (ended) return;
+    say(m < 0 ? '같은 물을 네 가지 온도계로 재요.<br>온도계를 하나 골라요.' : Pl.all() ? '네 숫자가 <b>거의 같아요!</b><br>아래 질문에 답해요.' : got[m] === undefined ? `<b>${N[m]} 온도계</b>로 재고 있어요…<br>숫자가 나올 때까지 기다려요.` : `<b>${N[m]} 온도계</b>는 ${got[m]}도! 이번엔 다른 온도계로 재 봐요.`);
+  });
+  function reset() { m = -1; T = 0; got = []; mark('x'); ended = false; Pl.reset(); A.reset(); hideEnd(5); }
+  $('#re5').onclick = () => { sfx.pop(); reset(); }; reset();
+})();
+
+/* =========== 6. O/X · 낱말 퀴즈 =========== */
+(() => {
+  const W = ['온도', '온도계', '부피', '적외선'];
+  const Q = [
+    { q: '온도는 따뜻하고 차가운 정도를 숫자로 나타낸 것이다.', a: true, ok: '맞아요! 숫자 뒤에 도(℃)를 붙여요.', no: '따뜻한 정도를 숫자로 말한 것을 떠올려 봐요. 다시 골라 봐요!' },
+    { q: '손으로 물을 만지면 물이 몇 도인지 정확히 알 수 있다.', a: false, ok: '맞아요! 손은 방금 전과 비교해서 느껴요.', no: '같은 물인데 두 손가락의 느낌이 달랐어요. 다시 골라 봐요!' },
+    { q: '공기는 따뜻해지면 부피가 늘어나요.', a: true, ok: '맞아요! 그래서 햇볕 아래 튜브가 빵빵해져요.', no: '햇볕 아래 튜브가 어떻게 됐는지 떠올려 봐요. 다시 골라 봐요!' },
+    { q: '펭귄 온도계를 찬물에 담그면 빨대 속 물이 올라가요.', a: false, ok: '맞아요! 찬물에서는 공기의 부피가 줄어 내려가요.', no: '찬물에서는 병 속 공기의 부피가 줄어들어요. 다시 골라 봐요!' },
+    { q: '따뜻하고 차가운 정도를 숫자로 나타낸 것은?', w: 0 },
+    { q: '온도를 숫자로 재는 도구는?', w: 1 },
+    { q: '물체가 차지하는 공간의 크기는?', w: 2 },
+    { q: '물체가 내보내는, 눈에 보이지 않는 빛은?', w: 3 }
+  ];
+  const dots = $('#dots6'), qb = $('#q6'), ox = $('#ox6'), o = $('#o6'), x = $('#x6'), qw = $('#qw6'), fb = $('#fb6'), nx = $('#nx6'), re = $('#re6');
+  let i = 0, lock = false;
+  dots.innerHTML = Q.map((_, j) => `<i>${j + 1}</i>`).join('');
+  qw.innerHTML = W.map((w, j) => `<button data-k="${j}">${w}</button>`).join('');
+  const wb = [...qw.children];
+  function say(t, cls) { fb.className = 'qfb'; void fb.offsetWidth; fb.className = 'qfb ' + cls; fb.textContent = t; }
+  function ask() {
+    lock = false; o.disabled = x.disabled = false; o.classList.remove('pick'); x.classList.remove('pick'); wb.forEach(b => { b.classList.remove('pick'); b.disabled = false; }); nx.hidden = true;
+    const word = Q[i].w !== undefined; ox.hidden = word; qw.classList.toggle('on', word);
+    qb.innerHTML = `<small>문제 ${i + 1} / ${Q.length} · ${word ? '알맞은 낱말을 눌러요' : 'O/X'}</small><span>${Q[i].q}</span>`;
+    fb.className = 'qfb'; fb.textContent = word ? '아래 낱말 가운데 하나를 눌러요!' : '맞으면 O, 틀리면 X를 눌러요!';
+    [...dots.children].forEach((d, j) => { d.className = j < i ? 'ok' : j === i ? 'now' : ''; });
+  }
+  function right(btn, e, msg) {
+    lock = true; o.disabled = x.disabled = true; wb.forEach(b => b.disabled = true); btn.classList.add('pick'); dots.children[i].className = 'ok';
+    say(msg, 'good'); sparkle(e.clientX, e.clientY, 18);
+    if (i < Q.length - 1) { sfx.good(); nx.hidden = false; }
+    else { re.hidden = false; coach('#b6', '모든 문제를 풀었어요! 정말 잘했어요.'); finish(5, '#c6'); }
+  }
+  function ans(v, btn, e) { if (lock) return; audio(); if (v !== Q[i].a) { sfx.bad(); say(Q[i].no, 'bad'); return; } right(btn, e, Q[i].ok); }
+  o.onclick = e => ans(true, o, e); x.onclick = e => ans(false, x, e);
+  wb.forEach((b, j) => b.onclick = e => {
+    if (lock) return; audio();
+    if (j !== Q[i].w) { sfx.bad(); say(`'${W[j]}' 말고 다른 낱말이에요. 다시 골라 봐요!`, 'bad'); return; }
+    right(b, e, `맞아요! ${W[j]}${(W[j].charCodeAt(W[j].length - 1) - 0xAC00) % 28 ? '이에요' : '예요'}.`);
+  });
+  nx.onclick = () => { i++; sfx.pop(); ask(); };
+  re.onclick = () => { i = 0; re.hidden = true; coach('#b6', '다섯 가지 활동을 떠올려 봐요. <br>O/X를 고르고, 알맞은 낱말을 눌러요!'); $('#c6').classList.remove('on'); sfx.pop(); ask(); };
+  ask();
+})();
+</script>
+</body>
+</html>
